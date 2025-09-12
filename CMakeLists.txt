@@ -316,6 +316,8 @@ if(MSVC)
   elseif (gRPC_BUILD_MSVC_MP_COUNT LESS 0)
     set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /MP")
   endif()
+  # Codex: Squash warnings which fill up our build log
+  set(_gRPC_C_CXX_FLAGS  "${_gRPC_C_CXX_FLAGS} /wd4334 /wd4090 /wd4098 /wd4146")
   # needed to compile protobuf
   set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /wd4065 /wd4506")
   # TODO(jtattermusch): revisit warnings that were silenced as part of upgrade to protobuf3.6.0
@@ -332,6 +334,8 @@ if(MSVC)
   set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /we4789")
   # To decrease the size of PDB files
   set(CMAKE_EXE_LINKER_FLAGS "/opt:ref /opt:icf /pdbcompress")
+# Codex: Prevent grpc.lib from getting too large
+  set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /Zi")
 endif()
 if (MINGW)
   add_definitions(-D_WIN32_WINNT=0x600)
