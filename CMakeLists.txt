@@ -26,8 +26,8 @@ cmake_minimum_required(VERSION 3.13)
 
 include(cmake/HunterGate.cmake)
 HunterGate(
-    URL "https://github.com/cpp-pm/hunter/archive/v0.25.5.tar.gz"
-    SHA1 "a20151e4c0740ee7d0f9994476856d813cdead29"
+    URL "https://github.com/cpp-pm/hunter/archive/v0.26.2.tar.gz"
+    SHA1 "5c250397da8ad155e84803971232df748423be5a"
 )
 
 set(PACKAGE_NAME          "grpc")
