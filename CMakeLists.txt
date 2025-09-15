@@ -305,7 +305,7 @@ if(MSVC)
     set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /MP")
   endif()
   # Codex: Squash warnings which fill up our build log
-  set(_gRPC_C_CXX_FLAGS  "${_gRPC_C_CXX_FLAGS} /wd4334 /wd4090 /wd4098 /wd4146")
+  set(_gRPC_C_CXX_FLAGS  "${_gRPC_C_CXX_FLAGS} /wd4334 /wd4090 /wd4098 /wd4146 /wd4805 /wd4141 /wd4166 /wd4624 /wd4313")
   # needed to compile protobuf
   set(_gRPC_C_CXX_FLAGS "${_gRPC_C_CXX_FLAGS} /wd4065 /wd4506")
   # TODO(jtattermusch): revisit warnings that were silenced as part of upgrade to protobuf3.6.0
